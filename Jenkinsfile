@@ -3,7 +3,8 @@ pipeline {
   stages {
     stage('Build') {
       steps {
-        bat 'dotnet build eShopOnWeb.sln'
+        bat 'dotnet restore eShopOnWeb.sln'
+        bat 'dotnet build eShopOnWeb.sln --no-restore'
       }
     }
 
