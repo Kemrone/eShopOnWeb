@@ -8,26 +8,11 @@ pipeline {
       }
     }
 
-    stage('Tests') {
-      parallel {
-        stage('Unit') {
-          steps {
-            bat 'dotnet test tests/UnitTests'
-          }
-        }
-
-        stage('Integration') {
-          steps {
-            bat 'dotnet test tests/IntegrationTests'
-          }
-        }
-
-        stage('Functional') {
-          steps {
-            bat 'dotnet test tests/FunctionalTests'
-          }
-        }
-
+    stage('Unit') {
+      steps {
+        bat 'dotnet test tests/UnitTests'
+        bat 'dotnet test tests/IntegrationTests'
+        bat 'dotnet test tests/FunctionalTests'
       }
     }
 
