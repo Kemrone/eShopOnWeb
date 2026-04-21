@@ -18,7 +18,7 @@ pipeline {
 
     stage('Deployment') {
       steps {
-        bat 'dotnet publish eShopOnWeb.sln -o E:\\Projets\\Labo\\JenkinsTuto\\eShopOnWeb'
+        bat 'dotnet publish src\\Web\\Web.csproj -c Release -o E:\\Projets\\Labo\\JenkinsTuto\\eShopOnWeb\\Web'
       }
     }
 
